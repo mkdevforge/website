@@ -18,6 +18,6 @@ npx wrangler dev
 
 ## Deploy
 
-`npx wrangler deploy` uploads `public/` to Cloudflare Workers static assets.
+`npx wrangler deploy` uploads `public/` to Cloudflare Workers static assets. It serves `mkdevforge.com` and `www.mkdevforge.com`.
 
 `public/_redirects` sends old `mkdevforge.com/blog/` and `/tags/` links to the blog.

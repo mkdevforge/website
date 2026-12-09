@@ -2,5 +2,9 @@
   "name": "mkdevforge-website",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
-  "workers_dev": true
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "mkdevforge.com", "custom_domain": true },
+    { "pattern": "www.mkdevforge.com", "custom_domain": true }
+  ]
 }
