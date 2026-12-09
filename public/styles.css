@@ -163,6 +163,9 @@ body > .blow { display: none; }
   .top-links { gap: 18px; }
 }
 @media (max-width: 370px) {
+  .wpf-shot { --shot: 44%; }
+  .wpf li { padding-left: 1.25rem; }
+  .wpf li::before { width: .75rem; }
   .brand { font-size: 1.125rem; gap: 8px; }
   .brand img { height: 34px; }
   .top-links { gap: 14px; }
