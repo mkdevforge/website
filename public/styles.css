@@ -70,7 +70,7 @@ main { padding-bottom: 4rem; }
 /* Tool names */
 /* slabs:start */
 .tool-byeslide { --wd: 96; --wg: 820; --iw: 4.6375; --il: 0.0375; --it: 0.0975; --ih: 0.6825; }
-.tool-wpf-tools-mcp { --wd: 60; --wg: 880; --iw: 5.2275; --il: 0.0075; --it: 0.0950; --ih: 0.6875; }
+.tool-wpf-tools-mcp { --wd: 66; --wg: 720; --iw: 5.0975; --il: 0.0125; --it: 0.0975; --ih: 0.6850; }
 .tool-bbt { --wd: 150; --wg: 620; --iw: 3.0025; --il: 0.0725; --it: 0.1025; --ih: 0.6750; }
 .tool-agents { --wd: 126; --wg: 840; --iw: 5.4000; --il: 0.0400; --it: 0.0950; --ih: 0.6850; }
 /* slabs:end */
@@ -79,10 +79,11 @@ h2 { position: relative; }
 .name { display: block; margin: calc(var(--it) * -1em) 0 0 calc(var(--il) * -1em + var(--edge)); font-family: var(--display); font-weight: var(--wg); font-stretch: calc(var(--wd) * 1%); line-height: 1; text-transform: uppercase; white-space: nowrap; transform-origin: 50% calc((var(--it) + var(--ih)) * 1em); }
 .slab:hover { color: var(--ember); -webkit-text-stroke-color: var(--warm); }
 .slab:focus-visible { outline-offset: 8px; }
-.is-open .slab, html:not(.js) .slab { color: var(--hot); -webkit-text-stroke-color: var(--hot); }
+/* A filled name needs no outline. The outline would thicken the letters and close their gaps at small sizes. */
+.is-open .slab, html:not(.js) .slab { color: var(--hot); -webkit-text-stroke-color: transparent; }
 .cooling .slab { animation: cool 1.2s ease-out; }
 @keyframes cool {
-  0% { color: var(--hot); -webkit-text-stroke-color: var(--hot); }
+  0% { color: var(--hot); -webkit-text-stroke-color: transparent; }
   30% { color: var(--warm); -webkit-text-stroke-color: var(--warm); }
   70% { color: var(--ember); -webkit-text-stroke-color: var(--warm); }
 }

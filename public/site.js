@@ -56,9 +56,9 @@ function strike(tool, then) {
     );
     name.parentElement.animate(
       [
-        { color: flash, webkitTextStrokeColor: flash },
-        { color: flash, webkitTextStrokeColor: flash, offset: 0.2 },
-        { color: hot, webkitTextStrokeColor: hot },
+        { color: flash },
+        { color: flash, offset: 0.2 },
+        { color: hot },
       ],
       { duration: 900 },
     );

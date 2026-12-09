@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 // wd is the font width (50 to 150), wg the weight. A long name needs a narrow width.
 const slabs = [
   ["byeslide", "BYESLIDE", 96, 820],
-  ["wpf-tools-mcp", "WPF TOOLS MCP", 60, 880],
+  ["wpf-tools-mcp", "WPF TOOLS MCP", 66, 720],
   ["bbt", "BBT", 150, 620],
   ["agents", "AGENTS", 126, 840],
 ];
