@@ -163,6 +163,8 @@ body > .blow { display: none; }
   .top-links { gap: 18px; }
 }
 @media (max-width: 370px) {
+  .install code { font-size: .75rem; min-width: 0; }
+  .copy-line { min-width: 0; }
   .wpf-shot { --shot: 44%; }
   .wpf li { padding-left: 1.25rem; }
   .wpf li::before { width: .75rem; }
