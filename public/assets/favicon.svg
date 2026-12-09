@@ -8,7 +8,7 @@
     </linearGradient>
     <mask id="prompt" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="720">
       <rect width="860" height="720" fill="#fff"/>
-      <g transform="translate(409 384) scale(1.3) translate(-409 -391)">
+      <g transform="translate(385 384) scale(1.3) translate(-409 -391)">
         <path d="M439.3,394.21l-51.56,50.57-10.99-10.7,41.26-42.27c.87-.88.85-2.29-.02-3.16l-41.24-40.75,11.5-10.48,51.06,50.31c1.8,1.78,1.8,4.7-.01,6.48Z"/>
         <rect x="452" y="426" width="78" height="19" rx="2"/>
       </g>
