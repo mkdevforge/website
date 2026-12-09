@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>mkdevforge: tools for developers who work with coding agents</title>
+    <meta name="description" content="Byeslide builds HTML presentations. WPF Tools MCP drives running WPF apps. bbt handles Bitbucket pull requests. agents adds plugins to Claude Code and Codex.">
+    <link rel="canonical" href="https://mkdevforge.com/">
+    <meta property="og:title" content="mkdevforge">
+    <meta property="og:description" content="Tools for developers who work with coding agents.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mkdevforge.com/">
+    <meta property="og:image" content="https://mkdevforge.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#fb9622">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#byeslide">Skip to the tools</a>
+
+    <div class="hero">
+      <header class="top page">
+        <a class="brand" href="/">mkdevforge</a>
+        <a href="https://github.com/mkdevforge">GitHub</a>
+      </header>
+
+      <main class="hero-main">
+        <h1 class="lead page"><span>Tools for developers who work with coding agents</span></h1>
+
+        <div class="forge">
+          <svg class="sparks" viewBox="215 125 445 150" aria-hidden="true">
+            <path d="M543.33,211.77l81.34-19.92c9.05-2.22,14.38,9.82,6.65,15.03l-67.37,45.4h78.82c4.29,0,7.77,3.48,7.77,7.77h0c0,4.29-3.48,7.77-7.77,7.77h-103.73c-7.35,0-10.38-9.44-4.39-13.71l51.4-36.69-62.24,15.38c-7.5,1.85-12.96-7.02-7.91-12.88l32.54-37.76c1.81-2.1,4.97-2.39,7.13-.65l3.25,2.62c2.2,1.78,2.56,5,.79,7.22l-16.29,20.41Z"/>
+            <path d="M333.17,268.05h-102.06c-4.42,0-8-3.58-8-8s3.58-8,8-8h76.47l-66.08-45.79c-3.17-2.2-4.32-6.35-2.74-9.87,1.59-3.52,5.46-5.4,9.21-4.48l81.29,20.06-54.95-66.91c-2.8-3.41-2.31-8.46,1.11-11.26,3.41-2.8,8.46-2.31,11.26,1.11l70.24,85.53c2.19,2.66,2.42,6.43.58,9.34-1.84,2.92-5.34,4.33-8.68,3.5l-62.48-15.42,51.39,35.61c2.88,1.99,4.12,5.62,3.08,8.96-1.04,3.34-4.14,5.61-7.64,5.61Z"/>
+          </svg>
+          <svg class="hammer" viewBox="365 67 328 196" aria-hidden="true">
+            <path d="M507.49,173.1v12.86c0,1.58-1.28,2.86-2.86,2.86h-1.66c-7.97,0-14.43,6.46-14.43,14.43v33.08c0,14.31-11.6,25.91-25.91,25.91h-11.32v-14.5h6.35c6.49,0,11.75-5.26,11.75-11.75v-33.5c0-12.68,11.65-22.96,18.47-22.96-6.82,0-18.47-10.28-18.47-22.96v-33.5c0-6.49-5.26-11.75-11.75-11.75h-6.35v-14.49h11.32c14.31,0,25.91,11.6,25.91,25.91v33.08c0,7.97,6.46,14.43,14.43,14.43h1.66c1.58,0,2.86,1.28,2.86,2.86Z"/>
+            <path d="M365.29,173.1v12.86c0,1.58,1.28,2.86,2.86,2.86h1.66c7.97,0,14.43,6.46,14.43,14.43v33.08c0,14.31,11.6,25.91,25.91,25.91h11.32v-14.5h-6.35c-6.49,0-11.75-5.26-11.75-11.75v-33.5c0-12.68-11.65-22.96-18.47-22.96,6.82,0,18.47-10.28,18.47-22.96v-33.5c0-6.49,5.26-11.75,11.75-11.75h6.35v-14.49h-11.32c-14.31,0-25.91,11.6-25.91,25.91v33.08c0,7.97-6.46,14.43-14.43,14.43h-1.66c-1.58,0-2.86,1.28-2.86,2.86Z"/>
+            <path d="M529.05,131.35l135.74-45.06c1.84-.61,3.81.44,4.34,2.3l7.18,25.38c.52,1.84-.59,3.76-2.45,4.22l-138.92,34.68c-2.48.62-3.82,3.3-2.83,5.65l2.98,7.11c.64,1.53,2.31,2.37,3.93,1.98l138.54-33.82c11.83-2.89,18.54-15.39,14.42-26.84l-8.79-24.42c-3.53-9.45-13.89-14.42-23.47-11.26l-135.1,44.63c-2.54.84-3.83,3.65-2.81,6.12l3.05,7.41c.68,1.65,2.51,2.49,4.2,1.93Z"/>
+          </svg>
+
+          <div class="work" aria-hidden="true"><span class="work-name">Byeslide</span></div>
+
+          <!-- The logo's anvil, filled, with 200 units added to its middle. -->
+          <svg class="anvil" viewBox="89 287 882 364" aria-hidden="true">
+            <path d="M962.96,287.82h-634.65c-2.74,0-4.95,2.21-4.95,4.95v11.72h-45.7c-2.74,0-4.95,2.21-4.95,4.95v7.85l-175.07.65c-5.67.03-9.44,5.88-7.12,11.05l3.92,8.74c2.12,4.75,18.75,39.98,69.83,69.08,35.38,20.16,75.75,26.58,108.11,31.87,17.43,2.85,33.9,5.55,42.06,9.51,22.36,10.86,32.73,27.22,30.84,48.61-1.64,18.5-8.88,46.2-52.68,73.04-9.2,5.6-17.79,9.8-26.49,14.26-2.98,1.6-4.83,4.71-4.83,8.08v50.67c0,3.78,3.06,6.84,6.84,6.84h99.77c1.19,0,2.35-.43,3.25-1.22,8.4-7.28,17.72-13.38,27.67-18.1,9.96-4.72,20.55-8.08,31.53-9.86,6.91-1.13,14.48-1.87,22.61-1.83h200c45.28.2,75.06,24.01,81.6,29.77.91.8,2.08,1.24,3.29,1.24h100.38c3.29,0,5.96-2.67,5.96-5.96v-53.63c0-1.48-.8-2.84-2.1-3.56l-2.25-1.25-28.6-15.81c-.37-.21-41.48-23.66-49.67-63.15-3.87-18.64.98-40.82,13.64-62.46,12.91-22.06,32.98-42.2,56.52-56.71,37.44-23.08,72.05-30.28,92.73-34.58,7.12-1.48,12.76-2.65,17.14-4.16,10.76-3.71,18.63-10.3,23.39-19.58,3.55-6.9,5.2-14.86,5.2-25.02v-8.78c0-3.99-3.23-7.22-7.22-7.22Z"/>
+          </svg>
+
+          <div class="panel">
+            <div class="picker" role="group" aria-label="Choose a tool">
+              <button type="button" aria-pressed="true" data-tool="byeslide" data-width="98" data-command="pnpm dlx byeslide init my-deck">Byeslide</button>
+              <button type="button" aria-pressed="false" data-tool="wpf-tools-mcp" data-width="50" data-command="dotnet tool install --global MkDevForge.WpfToolsMcp --prerelease">WPF Tools MCP</button>
+              <button type="button" aria-pressed="false" data-tool="bbt" data-width="150" data-command="dotnet tool install --global MkDevForge.Bbt">bbt</button>
+              <button type="button" aria-pressed="false" data-tool="agents" data-width="114" data-command="claude plugin marketplace add mkdevforge/agents">agents</button>
+            </div>
+            <div class="prompt" aria-live="polite">
+              <svg viewBox="376 337 66 108" aria-hidden="true"><path d="M439.3,394.21l-51.56,50.57-10.99-10.7,41.26-42.27c.87-.88.85-2.29-.02-3.16l-41.24-40.75,11.5-10.48,51.06,50.31c1.8,1.78,1.8,4.7-.01,6.48Z"/></svg>
+              <code id="command">pnpm dlx byeslide init my-deck</code>
+            </div>
+            <div class="panel-actions">
+              <button type="button" class="copy" data-copy="#command">Copy command</button>
+              <a id="more" href="#byeslide">About Byeslide</a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <section class="band band-1" id="byeslide">
+      <div class="page band-grid">
+        <div class="copy-col">
+          <h2>Byeslide</h2>
+          <p>Builds presentations from a folder of small files. Each slide is one HTML file, so an agent can change a slide without touching the rest of the deck.</p>
+          <p>Present it with Reveal.js, print it to PDF, or send the whole deck as one HTML file that opens offline.</p>
+          <p class="links"><a href="https://byeslide.mkdevforge.com/">Byeslide website</a> <a href="https://github.com/mkdevforge/byeslide">Source</a> <a href="https://www.npmjs.com/package/byeslide">npm</a></p>
+        </div>
+        <a class="decks" href="https://byeslide-example.mkdevforge.com/" aria-label="Open the example decks">
+          <img src="/assets/img/deck-tour.webp" width="1280" height="720" alt="The title slide of the tour starter deck" loading="lazy">
+          <img src="/assets/img/deck-report.webp" width="1280" height="720" alt="A slide from the report starter deck" loading="lazy">
+          <img src="/assets/img/deck-lesson.webp" width="1280" height="720" alt="A slide from the lesson starter deck" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="band band-2" id="wpf-tools-mcp">
+      <div class="page band-grid">
+        <div class="copy-col">
+          <h2>WPF Tools MCP</h2>
+          <p>Lets an MCP client inspect and operate a running WPF app. It clicks, types and takes screenshots, and it reads the visual tree, bindings and <code>DataContext</code>.</p>
+          <p>Your app needs no package and no source change. The server runs on Windows 10 and 11, and published versions are previews.</p>
+          <p class="links"><a href="https://github.com/mkdevforge/wpf-tools-mcp">Source and docs</a> <a href="https://www.nuget.org/packages/MkDevForge.WpfToolsMcp">NuGet</a></p>
+        </div>
+        <figure class="wpf">
+          <div class="wpf-shot">
+            <img src="/assets/img/wpf-test-app.png" width="280" height="365" alt="The WPF test app, with a button, text box, combo box and list box" loading="lazy">
+            <ul aria-label="Tools that act on these controls">
+              <li style="--y: 6.6%"><code>click_element</code></li>
+              <li style="--y: 26.6%"><code>set_value</code></li>
+              <li style="--y: 48.2%"><code>get_binding_info</code></li>
+              <li style="--y: 85.2%"><code>select_item</code></li>
+            </ul>
+          </div>
+          <figcaption>The project's own test app, and the tools you would call on each control.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-3" id="bbt">
+      <div class="page band-grid">
+        <div class="copy-col">
+          <h2>bbt</h2>
+          <p>A command line for Bitbucket Cloud pull requests. List, review, comment and create without opening the browser.</p>
+          <p>Add <code>--json</code> when a script or an agent is reading. <code>bbt llms</code> prints the full reference for them.</p>
+          <p class="links"><a href="https://github.com/mkdevforge/bbt">Source and docs</a> <a href="https://www.nuget.org/packages/MkDevForge.Bbt">NuGet</a></p>
+        </div>
+        <dl class="lines">
+          <div><dt><code>bbt pr view</code></dt><dd>Show the pull request for your current branch</dd></div>
+          <div><dt><code>bbt pr threads</code></dt><dd>Read comments as discussions, newest first</dd></div>
+          <div><dt><code>bbt pr diff --json</code></dt><dd>Get the diff as structured data</dd></div>
+          <div><dt><code>bbt pr review 42 --approve</code></dt><dd>Approve pull request 42</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band band-4" id="agents">
+      <div class="page band-grid">
+        <div class="copy-col">
+          <h2>agents</h2>
+          <p>A plugin marketplace for Claude Code and Codex. Add it once, then install the plugins you want.</p>
+          <p class="links"><a href="https://github.com/mkdevforge/agents">Source and install steps</a></p>
+        </div>
+        <dl class="lines">
+          <div><dt><code>ste-writing</code></dt><dd>Writes docs, commit messages and pull requests by the rules of ASD-STE100, Simplified Technical English</dd></div>
+          <div><dt><code>session-handoff</code></dt><dd>Carries Claude Code work into a fresh Claude or Codex session</dd></div>
+          <div><dt><code>microskill-creator</code></dt><dd>Creates a small repo-local skill for one repeatable behavior</dd></div>
+        </dl>
+      </div>
+      <footer class="page foot">
+        <span>mkdevforge</span>
+        <a href="https://github.com/mkdevforge">GitHub</a>
+      </footer>
+    </section>
+  </body>
+</html>
