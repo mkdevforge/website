@@ -21,11 +21,11 @@
   --sans: "Archivo", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, Consolas, monospace;
 
-  --gutter: clamp(20px, 4.5vw, 128px);
-  --page: min(2560px, 100vw - 2 * var(--gutter));
+  --gutter: clamp(20px, 5vw, 96px);
+  --page: min(88rem, 100vw - 2 * var(--gutter));
   /* The width every tool name is set to. */
   --w: min(var(--page), 45rem);
-  --edge: 1.5px;
+  --edge: max(1.5px, .1rem);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -41,8 +41,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-/* Type and spacing grow with the screen, so a big monitor gets a big page. */
-html { -webkit-text-size-adjust: 100%; font-size: clamp(100%, .5rem + .6vw, 162.5%); }
+/* Type and spacing grow a little with the screen. The page width is capped and centred. */
+html { -webkit-text-size-adjust: 100%; font-size: clamp(100%, .75rem + .3vw, 125%); }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.125rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, p, dl, dd, figure, ul { margin: 0; padding: 0; }
 img, svg { display: block; }
@@ -57,10 +57,10 @@ code { font-family: var(--mono); font-size: .84em; font-stretch: 88%; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 5; background: var(--fg); color: var(--bg); padding: 10px 16px; }
 .skip:focus { top: 16px; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.125rem .625rem; font-weight: 600; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.5rem; font-weight: 600; }
 .brand { display: flex; align-items: center; gap: 12px; font: 800 1.375rem/1 var(--display); text-decoration: none; }
 .brand:hover { color: inherit; }
-.brand img { width: auto; height: 3rem; }
+.brand img { width: auto; height: 2.75rem; }
 .logo-light { display: none; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .logo-light { display: block; }
@@ -71,8 +71,8 @@ code { font-family: var(--mono); font-size: .84em; font-stretch: 88%; }
 .top-links { display: flex; align-items: center; gap: 1.5rem; }
 .theme { min-height: 40px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .theme:hover { color: var(--hot); }
-.lead { font: 700 clamp(1.375rem, 1rem + 1.2vw, 2rem)/1.15 var(--display); font-stretch: 92%; letter-spacing: -.01em; text-wrap: balance; margin-bottom: clamp(1.75rem, 5svh, 3.25rem); }
-main { padding-bottom: 3rem; }
+.lead { font: 700 clamp(1.5rem, 1rem + 1.5vw, 2.25rem)/1.15 var(--display); font-stretch: 92%; letter-spacing: -.01em; text-wrap: balance; margin-block: clamp(1rem, 4.5svh, 3.5rem) clamp(1.75rem, 4.5svh, 3rem); }
+main { padding-bottom: 4rem; }
 
 /* Tool names */
 /* slabs:start */
@@ -126,17 +126,26 @@ body > .blow { display: none; }
 .slides img:first-child { grid-column: 1 / -1; }
 .slides img, .wpf-shot img { outline: 1px solid var(--line); }
 
-.wpf-pair { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.75rem 2.5rem; margin-top: 2rem; }
-.wpf { flex: 1 1 22rem; max-width: 32.5rem; }
-.outs { flex: 1 1 17rem; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); align-items: start; gap: 1.5rem; }
+.detail { container-type: inline-size; }
+.wpf-pair { display: grid; gap: 1.75rem; margin-top: 2rem; max-width: 46rem; }
+.wpf { max-width: 25rem; }
+/* When there is room, the output panels sit beside the screenshot. */
+@container (min-width: 37rem) {
+  .wpf-pair { grid-template: "shot tree" auto "click tree" 1fr / 19rem minmax(0, 1fr); }
+  .wpf-pair .outs { display: contents; }
+  .wpf { grid-area: shot; }
+  .out:first-child { grid-area: tree; }
+  .out:last-child { grid-area: click; }
+}
+.outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); align-items: start; gap: 1.25rem; }
 .out { min-width: 0; }
-.out pre { margin: 0; padding: 1rem 1.125rem; background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(.75rem, 3.2vw, .9375rem); line-height: 1.5; }
+.out pre { margin: 0; padding: 1rem 1.125rem; background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(.75rem, 3.2vw, .8125rem); line-height: 1.5; }
 .out figcaption { margin-top: .625rem; font-size: 1rem; color: var(--mute); }
 .out figcaption code { color: var(--code); }
 .wpf-shot { position: relative; --shot: 50%; max-width: 32.5rem; }
 .wpf-shot img { width: var(--shot); height: auto; }
 .wpf ul { list-style: none; }
-.wpf li { position: absolute; left: var(--shot); top: var(--y); transform: translateY(-50%); padding-left: 1.875rem; white-space: nowrap; font-size: clamp(.8125rem, 3.6vw, 1.0625rem); }
+.wpf li { position: absolute; left: var(--shot); top: var(--y); transform: translateY(-50%); padding-left: 1.875rem; white-space: nowrap; font-size: clamp(.8125rem, 3.6vw, 1rem); }
 .wpf li::before { content: ""; position: absolute; left: 0; width: 1.25rem; top: 50%; height: 3px; margin-top: -1px; background: var(--red); }
 .wpf figcaption { margin-top: .875rem; font-size: 1rem; color: var(--mute); }
 
@@ -145,8 +154,8 @@ body > .blow { display: none; }
 
 /* Wide screens: names on the left, the open tool on the right. */
 @media (min-width: 900px) {
-  .js { --w: max(21rem, min(var(--page) * .52, (100svh - 25rem) * 1.3)); }
-  .js .tools { display: grid; grid-template-columns: var(--w) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(48px, 6.5vw, 104px); }
+  .js { --w: max(20rem, min(var(--page) * .46, (100svh - 29rem) * 1.3)); }
+  .js .tools { display: grid; grid-template-columns: var(--w) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(3rem, 6vw, 7rem); }
   .js .tool { display: contents; }
   .js .head { grid-column: 1; }
   .js .tool:nth-child(1) .head { grid-row: 1; }
