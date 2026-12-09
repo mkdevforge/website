@@ -60,7 +60,7 @@ function strike(tool, then) {
         { color: flash, webkitTextStrokeColor: flash, offset: 0.2 },
         { color: hot, webkitTextStrokeColor: hot },
       ],
-      { duration: 1500 },
+      { duration: 900 },
     );
     sparks.animate(
       [{ opacity: 1, transform: "scale(.8)" }, { opacity: 1, offset: 0.5 }, { opacity: 0, transform: "scale(1.12)" }],

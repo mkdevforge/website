@@ -87,7 +87,7 @@ h2 { position: relative; }
 .slab:hover { color: var(--ember); -webkit-text-stroke-color: var(--warm); }
 .slab:focus-visible { outline-offset: 8px; }
 .is-open .slab, html:not(.js) .slab { color: var(--hot); -webkit-text-stroke-color: var(--hot); }
-.cooling .slab { animation: cool 2.8s ease-out; }
+.cooling .slab { animation: cool 1.2s ease-out; }
 @keyframes cool {
   0% { color: var(--hot); -webkit-text-stroke-color: var(--hot); }
   30% { color: var(--warm); -webkit-text-stroke-color: var(--warm); }
