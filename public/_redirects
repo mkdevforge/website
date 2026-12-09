@@ -1,2 +1,4 @@
+/blog https://blog.mkdevforge.com/blog 301
+/tags https://blog.mkdevforge.com/tags 301
 /blog/* https://blog.mkdevforge.com/blog/:splat 301
 /tags/* https://blog.mkdevforge.com/tags/:splat 301
