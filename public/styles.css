@@ -57,10 +57,10 @@ code { font-family: var(--mono); font-size: .84em; font-stretch: 88%; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 5; background: var(--fg); color: var(--bg); padding: 10px 16px; }
 .skip:focus { top: 16px; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.5rem; font-weight: 600; }
-.brand { display: flex; align-items: center; gap: .625rem; font: 800 1.375rem/1 var(--display); text-decoration: none; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; font-weight: 600; }
+.brand { display: flex; align-items: center; gap: .875rem; font: 800 1.625rem/1 var(--display); text-decoration: none; }
 .brand:hover { color: inherit; }
-.brand img { width: auto; height: 2.75rem; }
+.brand img { width: auto; height: 3.75rem; }
 .top-links { display: flex; align-items: center; gap: 1.5rem; }
 .theme { min-height: 40px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .theme:hover { color: var(--hot); }
@@ -161,7 +161,8 @@ body > .blow { display: none; }
   .slides { grid-template-columns: 1fr; }
   .install { gap: 10px; }
   .install code { flex: 1; font-size: .875rem; }
-  .brand img { height: 40px; }
+  .brand { font-size: 1.1875rem; gap: .5rem; }
+  .brand img { height: 2.75rem; }
   .top-links { gap: 18px; }
 }
 @media (max-width: 370px) {
@@ -170,7 +171,7 @@ body > .blow { display: none; }
   .wpf-shot { --shot: 44%; }
   .wpf li { padding-left: 1.25rem; }
   .wpf li::before { width: .75rem; }
-  .brand { font-size: 1.125rem; gap: 8px; }
-  .brand img { height: 34px; }
-  .top-links { gap: 14px; }
+  .brand { font-size: 1rem; gap: 6px; }
+  .brand img { height: 2.25rem; }
+  .top-links { gap: 12px; font-size: 1rem; }
 }
