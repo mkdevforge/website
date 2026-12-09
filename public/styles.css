@@ -1,6 +1,6 @@
 /*
-  The page cools from top to bottom along the logo's gradient:
-  orange, red, crimson, maroon, black.
+  The anvil in the hero is black and stands on a black page.
+  Tool names cool from orange to cream on the way down, like the logo's gradient.
 */
 @font-face { font-family: "Anybody"; src: url("/assets/fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
 @font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
@@ -10,6 +10,7 @@
   --orange: #fb9622;
   --red: #f26b36;
   --crimson: #c92a4b;
+  --rose: #e8506c;
   --maroon: #560f22;
   --black: #000;
   --hot: #fff1cf;
@@ -20,7 +21,7 @@
   --gutter: clamp(20px, 5vw, 72px);
 
   /* One unit of the logo's drawing, in page pixels. */
-  --u: clamp(.95px, min(100vw / 1000, (100svh - 64px) / 690), 1.7px);
+  --u: clamp(.95px, min(100vw / 1000, (100svh - 104px) / 672), 1.7px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -40,7 +41,7 @@ code { font-family: var(--mono); font-size: .8em; font-stretch: 80%; }
 .skip:focus { top: 16px; }
 
 /* Hero */
-.hero { background: var(--orange); min-height: 100svh; display: flex; flex-direction: column; overflow: clip; }
+.hero { background: var(--orange); min-height: calc(100svh - 40px); display: flex; flex-direction: column; overflow: clip; }
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; font-weight: 600; }
 .brand { font: 800 1.375rem/1 var(--display); text-decoration: none; }
 .hero-main { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
@@ -48,22 +49,24 @@ code { font-family: var(--mono); font-size: .8em; font-stretch: 80%; }
 .hero-main .lead { position: absolute; inset: 8px 0 auto; }
 .hero-main .lead span { display: block; max-width: 10.5em; }
 
-.forge { position: relative; width: calc(882 * var(--u)); height: calc(690 * var(--u)); margin: 0 auto; flex: none; align-self: center; }
-.anvil { position: absolute; left: 0; bottom: -1px; width: 100%; height: calc(364 * var(--u)); }
+.forge { position: relative; width: calc(882 * var(--u)); height: calc(672 * var(--u)); margin: 0 auto; flex: none; align-self: center; }
+.anvil-small { display: none; }
+.anvil { position: absolute; left: 0; bottom: calc(-6 * var(--u)); width: 100%; height: calc(364 * var(--u)); }
 
-.work { position: absolute; left: calc(234 * var(--u)); width: calc(648 * var(--u)); bottom: calc(361 * var(--u)); display: flex; justify-content: center; }
+.work { position: absolute; left: calc(290 * var(--u)); bottom: calc(361 * var(--u)); }
 .work-name {
   --cap: .72em;
   display: block; height: var(--cap); line-height: var(--cap);
-  font-family: var(--display); font-weight: 820; font-stretch: 100%; font-size: calc(126 * var(--u)); letter-spacing: .012em;
+  font-family: var(--display); font-weight: 820; font-stretch: 90%; font-size: calc(126 * var(--u)); letter-spacing: .012em;
   text-transform: uppercase; white-space: nowrap; color: var(--maroon); transform-origin: 50% 100%;
 }
 
 .hammer { position: absolute; width: calc(260 * var(--u)); left: calc(501 * var(--u)); bottom: calc(448 * var(--u)); fill: var(--black); transform-origin: 98% 18%; transform: rotate(16deg); overflow: visible; pointer-events: none; }
 .sparks { position: absolute; width: calc(430 * var(--u)); left: calc(343 * var(--u)); bottom: calc(472 * var(--u)); fill: var(--hot); opacity: 0; pointer-events: none; }
 
-.panel { position: absolute; left: calc(292 * var(--u)); width: calc(362 * var(--u)); bottom: calc(364 * var(--u)); transform: translateY(100%); padding-top: calc(26 * var(--u)); color: var(--hot); }
+.panel { position: absolute; left: calc(292 * var(--u)); width: calc(362 * var(--u)); bottom: calc(364 * var(--u)); transform: translateY(100%); padding-top: calc(20 * var(--u)); color: var(--hot); }
 .picker { display: flex; flex-wrap: wrap; column-gap: 20px; margin-bottom: calc(12 * var(--u)); }
+#about { margin-bottom: calc(8 * var(--u)); }
 .picker button { min-height: 40px; font-weight: 600; font-size: clamp(1.0625rem, 16 * var(--u), 1.5rem); border-bottom: 3px solid transparent; }
 .picker button:hover { border-color: var(--crimson); }
 .picker button[aria-pressed="true"] { color: var(--orange); border-color: var(--orange); }
@@ -75,61 +78,85 @@ code { font-family: var(--mono); font-size: .8em; font-stretch: 80%; }
 .copy:hover { background: var(--hot); }
 .copy:focus-visible { outline-color: var(--hot); }
 
-/* Tool bands */
-.band { padding-block: clamp(64px, 9vw, 128px); }
-.band-1 { background: var(--red); }
-.band-2 { background: var(--crimson); color: #fff; }
-.band-3 { background: var(--maroon); color: var(--hot); }
-.band-4 { background: var(--black); color: var(--hot); padding-bottom: 28px; }
-.band-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(40px, 8vw, 120px); align-items: center; }
-h2 { font: 850 clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem)/1 var(--display); letter-spacing: -.02em; margin-bottom: .45em; }
-#wpf-tools-mcp h2 { font-stretch: 72%; }
-#bbt h2 { font-stretch: 150%; }
-#agents h2 { font-stretch: 120%; }
-.copy-col p { max-width: 33em; }
-.copy-col p + p { margin-top: .9em; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 26px; font-weight: 650; padding-top: 10px; }
+/* Tools */
+.missing { padding-block: 96px; }
+.tools { color: var(--hot); padding-bottom: 88px; }
+.tools section { scroll-margin-top: 32px; }
+h2 { font: 800 clamp(2.75rem, 1.6rem + 3.8vw, 5rem)/.95 var(--display); font-stretch: 92%; letter-spacing: -.02em; }
+.tool-byeslide h2 { color: var(--orange); }
+.tool-wpf h2 { color: var(--red); }
+.tool-bbt h2 { color: var(--rose); }
+.tools p { max-width: 34em; }
+.tools p + p { margin-top: .8em; }
+.tools p code { font-size: .84em; font-stretch: 88%; color: var(--orange); }
 
-.decks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.decks img { width: 100%; height: auto; }
-.decks img:first-child { grid-column: 1 / -1; }
+.install { display: flex; align-items: flex-start; gap: 12px; margin-block: 24px; max-width: 34em; }
+.install svg { flex: none; height: 1.3em; margin-top: .12em; fill: var(--red); }
+.install code { font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+.copy-line { flex: none; margin: -6px 0 -6px 4px; padding: 6px 0; min-width: 4.2em; text-align: left; font-weight: 650; color: var(--orange); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.copy-line:hover { color: var(--hot); }
+.token { white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 650; }
 
-.wpf-shot { position: relative; width: min(100%, 560px); }
-.wpf-shot img { width: 56%; height: auto; border: 0; }
+.tool { padding-top: clamp(80px, 9vw, 136px); }
+.byeslide-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(32px, 6vw, 96px); }
+.byeslide-top h2 { font-size: clamp(3.25rem, 1rem + 7vw, 7.25rem); margin-top: -.06em; }
+/* The slides start at the page margin and run off the right edge. */
+.strip { display: flex; gap: 16px; margin-top: 56px; overflow-x: auto; padding-inline: max(var(--gutter), (100vw - 1280px) / 2); padding-bottom: 18px; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--gutter), (100vw - 1280px) / 2); scrollbar-color: var(--crimson) transparent; scrollbar-width: thin; }
+.strip:focus-visible { outline-offset: -3px; }
+.strip img { flex: none; width: clamp(290px, 43vw, 640px); height: auto; scroll-snap-align: start; }
+
+.wpf-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
+.wpf-grid h2 { font-size: clamp(2.75rem, 1.4rem + 3.6vw, 4.75rem); margin-bottom: .4em; }
+.wpf-shot { position: relative; --shot: 58%; }
+.wpf-shot img { width: var(--shot); height: auto; }
 .wpf ul { list-style: none; }
-.wpf li { position: absolute; left: 53%; top: var(--y); transform: translateY(-50%); display: flex; align-items: center; font-size: 1.125rem; white-space: nowrap; }
-.wpf li::before { content: ""; width: clamp(20px, 4vw, 52px); height: 3px; background: var(--black); margin-right: 10px; }
-.wpf figcaption { margin-top: 18px; font-size: 1rem; max-width: 34em; }
+.wpf li { position: absolute; left: var(--shot); top: var(--y); transform: translateY(-50%); padding-left: 34px; white-space: nowrap; font-size: 1.1875rem; }
+.wpf li::before { content: ""; position: absolute; left: 0; width: 24px; top: 50%; height: 3px; margin-top: -1px; background: var(--red); }
+.wpf figcaption { margin-top: 16px; font-size: 1rem; }
 
-.lines > div { padding-block: 18px; border-top: 2px solid var(--crimson); }
-.lines > div:last-child { border-bottom: 2px solid var(--crimson); }
-.lines dt { color: var(--orange); font-size: 1.1875rem; overflow-wrap: anywhere; }
-.lines dd { margin-top: 2px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px clamp(40px, 8vw, 120px); padding-top: clamp(88px, 10vw, 152px); }
+.pair section { display: flex; flex-direction: column; align-items: flex-start; }
+.pair h2 { margin-bottom: .4em; }
+.pair dl { display: grid; gap: 16px; margin: 8px 0 28px; }
+.pair dt { color: var(--orange); font-size: 1.125rem; line-height: 1.4; overflow-wrap: anywhere; }
 
-.foot { display: flex; justify-content: space-between; margin-top: clamp(64px, 9vw, 120px); font-weight: 600; }
-.foot span { font: 800 1.125rem/1.5 var(--display); }
-
-/* On narrow screens the anvil's body fills the width and the horn runs off the edge. */
-@media (max-width: 920px) {
-  .band-grid { grid-template-columns: minmax(0, 1fr); }
-}
+/* Narrow screens get the whole anvil, with the prompt on the floor under it. */
 @media (max-width: 860px) {
-  :root { --u: min(100vw / 388, 1.3px); }
-  .forge { left: 50%; margin: 0; margin-left: calc(-474 * var(--u)); align-self: flex-start; height: calc(584 * var(--u)); }
+  :root { --u: min(100vw / 660, 1px); }
+  .hero { min-height: 0; }
   .hero-main .lead { position: static; margin-inline: auto; }
-  .hero-main { justify-content: space-between; }
-  .work { left: calc(304 * var(--u)); width: calc(340 * var(--u)); }
-  .work-name { font-size: calc(68 * var(--u)); }
-  .hammer { width: calc(220 * var(--u)); left: calc(424 * var(--u)); bottom: calc(410 * var(--u)); }
-  .sparks { width: calc(350 * var(--u)); left: calc(299 * var(--u)); bottom: calc(426 * var(--u)); }
-  .panel { left: calc(304 * var(--u)); width: calc(340 * var(--u)); padding-top: 14px; }
-  .wpf li { font-size: clamp(.8125rem, 4.2vw, 1rem); }
-  .wpf li::before { margin-right: 6px; }
-  .picker { column-gap: 16px; margin-bottom: 8px; }
+  .forge { margin-top: calc(34 * var(--u)); width: 100%; height: auto; padding-top: calc(640 * var(--u)); background: linear-gradient(var(--black), var(--black)) 0 calc(640 * var(--u)) / 100% 100% no-repeat; }
+  .anvil-wide { display: none; }
+  .anvil-small { display: block; top: calc(282 * var(--u)); bottom: auto; left: calc(50% - 350 * var(--u)); width: calc(682 * var(--u)); }
+  .work { left: 0; width: 100%; display: flex; justify-content: center; bottom: auto; top: calc(202 * var(--u)); }
+  .work-name { font-size: calc(106 * var(--u)); }
+  .hammer { width: calc(250 * var(--u)); left: calc(50% - 60 * var(--u)); bottom: auto; top: calc(42 * var(--u)); }
+  .sparks { width: calc(420 * var(--u)); left: calc(50% - 215 * var(--u)); bottom: auto; top: calc(44 * var(--u)); }
+  .panel { position: static; transform: none; width: min(560px, 100% - 2 * var(--gutter)); margin-inline: auto; padding: 20px 0 0; }
+  .picker { column-gap: 16px; margin-bottom: 14px; }
+  .prompt { margin-top: 10px; }
+  .byeslide-top, .wpf-grid, .pair { grid-template-columns: minmax(0, 1fr); }
+  .wpf { order: 2; }
+  .strip { margin-top: 36px; }
+  .strip img { width: min(82vw, 560px); }
+}
+@media (max-width: 480px) {
+  .wpf-shot { --shot: 54%; }
+  .wpf li { font-size: clamp(.8125rem, 4vw, 1rem); padding-left: 22px; }
+  .wpf li::before { width: 16px; }
+  .picker { column-gap: 14px; }
+  .prompt, .install { gap: 10px; }
+  .prompt code, .install code { font-size: .875rem; }
+  .prompt { min-height: 56px; margin-bottom: 14px; }
+  .install code { flex: 1; }
   .picker button { font-size: 1rem; }
-  .prompt { min-height: 4.2em; gap: 10px; }
-  .prompt code { font-size: .8125rem; }
-  .panel-actions { gap: 4px 16px; }
+}
+
+@media (max-width: 350px) {
+  .prompt code, .install code { font-size: .75rem; }
+  .copy-line { min-width: 0; }
+  h2, .wpf-grid h2 { font-size: 2.375rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

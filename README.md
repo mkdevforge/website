@@ -12,8 +12,8 @@ npx wrangler dev
 
 ## Add a tool
 
-1. Add a button to `.picker` in `public/index.html`. `data-command` is the install command. `data-width` is the font width of the name on the anvil, from 50 to 150. Choose a width that fits the anvil's face.
-2. Add a `<section class="band">` whose `id` matches the button's `data-tool`.
+1. Add a button to `.picker` in `public/index.html`. `data-command` is the install command. `data-about` is the one-line description. `data-width` is the font width of the name on the anvil, from 50 to 150. Choose a width that fits the anvil's face.
+2. Add a `<section>` inside `.tools` whose `id` matches the button's `data-tool`.
 
 ## Deploy
 

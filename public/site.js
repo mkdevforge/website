@@ -12,7 +12,16 @@ function show(button) {
   const label = button.textContent;
   name.textContent = label;
   name.style.fontStretch = `${button.dataset.width}%`;
-  command.textContent = button.dataset.command;
+  $("#about").textContent = button.dataset.about;
+  // Keep flags and package names in one piece when the line wraps.
+  command.replaceChildren(
+    ...button.dataset.command.split(" ").flatMap((word, i) => {
+      const token = document.createElement("span");
+      token.className = "token";
+      token.textContent = word;
+      return i ? [" ", token] : [token];
+    }),
+  );
   more.textContent = `About ${label}`;
   more.href = `#${button.dataset.tool}`;
   copy.textContent = "Copy command";
@@ -60,15 +69,21 @@ function strike(button) {
 
 for (const button of buttons) button.addEventListener("click", () => strike(button));
 
-copy.addEventListener("click", async () => {
+async function copyFrom(code, button) {
+  const label = button.dataset.label ?? (button.dataset.label = button.textContent);
   try {
-    await navigator.clipboard.writeText(command.textContent);
-    copy.textContent = "Copied";
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = "Copied";
   } catch {
-    getSelection().selectAllChildren(command);
-    copy.textContent = "Selected";
+    getSelection().selectAllChildren(code);
+    button.textContent = "Selected";
   }
-  setTimeout(() => (copy.textContent = "Copy command"), 1800);
-});
+  setTimeout(() => (button.textContent = label), 1800);
+}
+
+copy.addEventListener("click", () => copyFrom(command, copy));
+for (const button of document.querySelectorAll(".copy-line")) {
+  button.addEventListener("click", () => copyFrom(button.previousElementSibling, button));
+}
 
 document.fonts.ready.then(() => strike(buttons[0]));
