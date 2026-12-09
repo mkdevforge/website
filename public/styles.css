@@ -13,7 +13,7 @@
   --crimson: #d43052;
 
   /* Dark theme: dark steel, not black. */
-  --bg: #1d2026; --fg: #fff1cf; --mute: #a9b0ba; --steel: #8b929c; --line: #3a3f49;
+  --bg: #1d2026; --fg: #fff1cf; --mute: #a9b0ba; --steel: #8b929c; --line: #3a3f49; --panel: #14161b;
   --hot: #fb9622; --code: #fb9622; --ember: #3b2314; --flash: #fff1cf; --tool: #d5d9df; --spark: #fff1cf; --warm: #d43052;
   color-scheme: dark;
 
@@ -29,13 +29,13 @@
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #e7e9ec; --fg: #14161a; --mute: #4a515b; --steel: #5a616b; --line: #b9bec6;
+    --bg: #e7e9ec; --fg: #14161a; --mute: #4a515b; --steel: #5a616b; --line: #b9bec6; --panel: #d9dce1;
     --hot: #e4541a; --code: #b23a08; --ember: #ffd2b3; --flash: #ffc93c; --tool: #14161a; --spark: #f26b36; --warm: #b3243f;
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
-    --bg: #e7e9ec; --fg: #14161a; --mute: #4a515b; --steel: #5a616b; --line: #b9bec6;
+    --bg: #e7e9ec; --fg: #14161a; --mute: #4a515b; --steel: #5a616b; --line: #b9bec6; --panel: #d9dce1;
     --hot: #e4541a; --code: #b23a08; --ember: #ffd2b3; --flash: #ffc93c; --tool: #14161a; --spark: #f26b36; --warm: #b3243f;
     color-scheme: light;
 }
@@ -121,18 +121,24 @@ body > .blow { display: none; }
 .copy-line:hover { color: var(--fg); }
 .links { display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; font-weight: 650; }
 
-/* The slides run off the right edge of the screen. */
-.strip { display: flex; gap: 14px; margin: 2rem calc((100vw - var(--page)) / -2) 0 0; padding: 1px var(--gutter) 16px 1px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--crimson) transparent; scrollbar-width: thin; }
-.strip img, .wpf-shot img { outline: 1px solid var(--line); }
-.strip img { flex: none; width: min(78vw, 25rem); height: auto; scroll-snap-align: start; }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; margin-top: 2rem; max-width: 46rem; }
+.slides img { width: 100%; height: auto; }
+.slides img:first-child { grid-column: 1 / -1; }
+.slides img, .wpf-shot img { outline: 1px solid var(--line); }
 
-.wpf { margin-top: 2rem; }
+.wpf-pair { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.75rem 2.5rem; margin-top: 2rem; }
+.wpf { flex: 1 1 22rem; max-width: 32.5rem; }
+.outs { flex: 1 1 17rem; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); align-items: start; gap: 1.5rem; }
+.out { min-width: 0; }
+.out pre { margin: 0; padding: 1rem 1.125rem; background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(.75rem, 3.2vw, .9375rem); line-height: 1.5; }
+.out figcaption { margin-top: .625rem; font-size: 1rem; color: var(--mute); }
+.out figcaption code { color: var(--code); }
 .wpf-shot { position: relative; --shot: 50%; max-width: 32.5rem; }
 .wpf-shot img { width: var(--shot); height: auto; }
 .wpf ul { list-style: none; }
 .wpf li { position: absolute; left: var(--shot); top: var(--y); transform: translateY(-50%); padding-left: 1.875rem; white-space: nowrap; font-size: clamp(.8125rem, 3.6vw, 1.0625rem); }
 .wpf li::before { content: ""; position: absolute; left: 0; width: 1.25rem; top: 50%; height: 3px; margin-top: -1px; background: var(--red); }
-.wpf figcaption { margin-top: 14px; font-size: 1rem; color: var(--mute); }
+.wpf figcaption { margin-top: .875rem; font-size: 1rem; color: var(--mute); }
 
 .detail dl { display: grid; gap: .875rem; margin-top: 2rem; }
 .detail dt { font-size: 1.125rem; line-height: 1.4; overflow-wrap: anywhere; }
@@ -149,10 +155,8 @@ body > .blow { display: none; }
   .js .tool:nth-child(4) .head { grid-row: 4; }
   .js .detail { grid-column: 2; grid-row: 1 / -1; padding-bottom: 0; }
 }
-@media (max-width: 899px) {
-  .strip { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
-}
 @media (max-width: 480px) {
+  .slides { grid-template-columns: 1fr; }
   .install { gap: 10px; }
   .install code { flex: 1; font-size: .875rem; }
   .brand img { height: 40px; }

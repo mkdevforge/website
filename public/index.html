@@ -40,25 +40,6 @@
       <h1 class="lead">Tools for working with coding agents</h1>
 
       <div class="tools" id="tools">
-      <section class="tool tool-byeslide" id="byeslide">
-        <div class="head">
-          <h2><button class="slab" type="button" aria-expanded="false" aria-controls="byeslide-detail"><span class="name">Byeslide</span></button></h2>
-          <p class="about">HTML slide decks, one file per slide</p>
-        </div>
-        <div class="detail" id="byeslide-detail">
-          <p>A CLI that builds Reveal.js decks from a folder of files. Each slide is its own HTML file, so an agent only has to open the one it's changing.</p>
-          <p><code>byeslide bundle</code> packs the deck into one HTML file you can send to someone. It works offline.</p>
-          <div class="install"><svg viewBox="376 337 66 108" aria-hidden="true"><path d="M439.3,394.21l-51.56,50.57-10.99-10.7,41.26-42.27c.87-.88.85-2.29-.02-3.16l-41.24-40.75,11.5-10.48,51.06,50.31c1.8,1.78,1.8,4.7-.01,6.48Z"/></svg><code><span class="token">pnpm</span> <span class="token">dlx</span> <span class="token">byeslide</span> <span class="token">init</span> <span class="token">my-deck</span></code><button type="button" class="copy-line" aria-label="Copy pnpm dlx byeslide init my-deck">Copy</button></div>
-          <p class="links"><a href="https://byeslide.mkdevforge.com/">Website</a> <a href="https://byeslide-example.mkdevforge.com/">Example decks</a> <a href="https://github.com/mkdevforge/byeslide">GitHub</a> <a href="https://www.npmjs.com/package/byeslide">npm</a></p>
-          <div class="strip" tabindex="0" role="region" aria-label="Slides from the starter decks">
-              <img src="/assets/img/deck-report-revenue.webp" width="1280" height="720" alt="Report deck: a revenue chart" loading="lazy">
-              <img src="/assets/img/deck-tour-title.webp" width="1280" height="720" alt="Tour deck: the title slide" loading="lazy">
-              <img src="/assets/img/deck-report-scorecard.webp" width="1280" height="720" alt="Report deck: a scorecard" loading="lazy">
-              <img src="/assets/img/deck-tour-inks.webp" width="1280" height="720" alt="Tour deck: a slide about theme colours" loading="lazy">
-              <img src="/assets/img/deck-report-title.webp" width="1280" height="720" alt="Report deck: the title slide" loading="lazy">
-          </div>
-        </div>
-      </section>
       <section class="tool tool-wpf-tools-mcp" id="wpf-tools-mcp">
         <div class="head">
           <h2><button class="slab" type="button" aria-expanded="false" aria-controls="wpf-tools-mcp-detail"><span class="name">WPF Tools MCP</span></button></h2>
@@ -69,18 +50,71 @@
           <p>You don't have to change your app or add a package to it. Windows 10 and 11 only, and still in preview.</p>
           <div class="install"><svg viewBox="376 337 66 108" aria-hidden="true"><path d="M439.3,394.21l-51.56,50.57-10.99-10.7,41.26-42.27c.87-.88.85-2.29-.02-3.16l-41.24-40.75,11.5-10.48,51.06,50.31c1.8,1.78,1.8,4.7-.01,6.48Z"/></svg><code><span class="token">dotnet</span> <span class="token">tool</span> <span class="token">install</span> <span class="token">--global</span> <span class="token">MkDevForge.WpfToolsMcp</span> <span class="token">--prerelease</span></code><button type="button" class="copy-line" aria-label="Copy dotnet tool install --global MkDevForge.WpfToolsMcp --prerelease">Copy</button></div>
           <p class="links"><a href="https://github.com/mkdevforge/wpf-tools-mcp">GitHub</a> <a href="https://www.nuget.org/packages/MkDevForge.WpfToolsMcp">NuGet</a></p>
-          <figure class="wpf">
-            <div class="wpf-shot">
-              <img src="/assets/img/wpf-test-app.png" width="280" height="365" alt="The WPF test app, with a button, text box, combo box and list box" loading="lazy">
-              <ul aria-label="Tools that act on these controls">
-                <li style="--y: 6.6%"><code>click_element</code></li>
-                <li style="--y: 26.6%"><code>set_value</code></li>
-                <li style="--y: 48.2%"><code>get_binding_info</code></li>
-                <li style="--y: 85.2%"><code>select_item</code></li>
-              </ul>
+          <div class="wpf-pair">
+            <figure class="wpf">
+              <div class="wpf-shot">
+                <img src="/assets/img/wpf-test-app.png" width="280" height="365" alt="The WPF test app, with a button, text box, combo box and list box" loading="lazy">
+                <ul aria-label="Tools that act on these controls">
+                  <li style="--y: 6.6%"><code>click_element</code></li>
+                  <li style="--y: 26.6%"><code>set_value</code></li>
+                  <li style="--y: 48.2%"><code>get_binding_info</code></li>
+                  <li style="--y: 85.2%"><code>select_item</code></li>
+                </ul>
+              </div>
+              <figcaption>The repo's test app, and the MCP tool for each control</figcaption>
+            </figure>
+            <div class="outs">
+              <figure class="out">
+                <pre><code>{
+  BackendUsed: Uia,
+  Root: {
+    Type: Window,
+    Name: WPF Tools MCP TestApp,
+    XPath: /Window,
+    ChildrenCount: 20,
+    Children: [
+      …
+      {
+        Type: Button,
+        AutomationId: Basic_Button,
+        Name: Click me,
+        XPath: /Window/Button[1],
+        …</code></pre>
+                <figcaption>Part of what <code>get_visual_tree</code> returns for that window</figcaption>
+              </figure>
+              <figure class="out">
+                <pre><code>{
+  Clicked: true,
+  MethodUsed: mouse,
+  Effects: {
+    Semantic: false,
+    WindowRestored: false,
+    MouseInput: true,
+    KeyboardInput: false,
+    CursorMoved: true
+  }
+}</code></pre>
+                <figcaption>What <code>click_element</code> returns after it clicks the button</figcaption>
+              </figure>
             </div>
-            <figcaption>The repo's test app, and the MCP tool for each control</figcaption>
-          </figure>
+          </div>
+        </div>
+      </section>
+      <section class="tool tool-byeslide" id="byeslide">
+        <div class="head">
+          <h2><button class="slab" type="button" aria-expanded="false" aria-controls="byeslide-detail"><span class="name">Byeslide</span></button></h2>
+          <p class="about">HTML slide decks, one file per slide</p>
+        </div>
+        <div class="detail" id="byeslide-detail">
+          <p>A CLI that builds Reveal.js decks from a folder of files. Each slide is its own HTML file, so an agent only has to open the one it's changing.</p>
+          <p><code>byeslide bundle</code> packs the deck into one HTML file you can send to someone. It works offline.</p>
+          <div class="install"><svg viewBox="376 337 66 108" aria-hidden="true"><path d="M439.3,394.21l-51.56,50.57-10.99-10.7,41.26-42.27c.87-.88.85-2.29-.02-3.16l-41.24-40.75,11.5-10.48,51.06,50.31c1.8,1.78,1.8,4.7-.01,6.48Z"/></svg><code><span class="token">pnpm</span> <span class="token">dlx</span> <span class="token">byeslide</span> <span class="token">init</span> <span class="token">my-deck</span></code><button type="button" class="copy-line" aria-label="Copy pnpm dlx byeslide init my-deck">Copy</button></div>
+          <p class="links"><a href="https://byeslide.mkdevforge.com/">Website</a> <a href="https://byeslide-example.mkdevforge.com/">Example decks</a> <a href="https://github.com/mkdevforge/byeslide">GitHub</a> <a href="https://www.npmjs.com/package/byeslide">npm</a></p>
+          <div class="slides">
+            <img src="/assets/img/deck-report-revenue.webp" width="1280" height="720" alt="Report deck: a revenue chart" loading="lazy">
+            <img src="/assets/img/deck-tour-title.webp" width="1280" height="720" alt="Tour deck: the title slide" loading="lazy">
+            <img src="/assets/img/deck-report-scorecard.webp" width="1280" height="720" alt="Report deck: a scorecard" loading="lazy">
+          </div>
         </div>
       </section>
       <section class="tool tool-bbt" id="bbt">
