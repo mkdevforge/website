@@ -12,8 +12,9 @@ npx wrangler dev
 
 ## Add a tool
 
-1. Add a button to `.picker` in `public/index.html`. `data-command` is the install command. `data-about` is the one-line description. `data-width` is the font width of the name on the anvil, from 50 to 150. Choose a width that fits the anvil's face.
-2. Add a `<section>` inside `.tools` whose `id` matches the button's `data-tool`.
+1. Copy a `<section class="tool">` in `public/index.html` and change its `id`, name, one-line description and details.
+2. Add a `.tool:nth-child(5) .head` row to the wide-screen rules in `public/styles.css`, and change `repeat(4, auto)` to 5.
+3. Every tool name is set to the same width. Add the name to `scripts/measure-slabs.mjs`, run it, and paste its output between the `slabs` markers in `public/styles.css`. The script's header says what it needs.
 
 ## Deploy
 
